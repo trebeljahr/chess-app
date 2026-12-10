@@ -1,4 +1,4 @@
-FROM node:24.23.0-bookworm-slim AS deps
+FROM node:24.24.0-bookworm-slim AS deps
 WORKDIR /app
 
 RUN apt-get update \
@@ -24,7 +24,7 @@ RUN pnpm run build:server
 RUN rm -rf node_modules && pnpm install --prod --frozen-lockfile --ignore-scripts
 RUN pnpm rebuild bcrypt better-sqlite3
 
-FROM node:24.23.0-bookworm-slim AS runtime
+FROM node:24.24.0-bookworm-slim AS runtime
 WORKDIR /app
 
 # Upgrade Debian packages so a rebuild picks up security fixes before the
